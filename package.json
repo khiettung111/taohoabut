@@ -1,0 +1,18 @@
+{
+  "name": "tao-hoa-but",
+  "version": "1.0.0",
+  "description": "Story Writing Workspace - Ứng dụng viết truyện chuyên nghiệp",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "open http://localhost:8000 && python -m http.server 8000"
+  },
+  "keywords": [
+    "story",
+    "writing",
+    "workspace",
+    "novel"
+  ],
+  "author": "khiettung111",
+  "license": "MIT"
+}
