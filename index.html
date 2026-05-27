@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo Hóa Bút - Workspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="h-screen flex overflow-hidden">
+    <!-- Sidebar trái -->
+    <nav class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col">
+        <div class="p-6 border-b border-slate-800">
+            <h1 class="text-xl font-bold text-cyan-400 tracking-wider">TẠO HÓA BÚT</h1>
+        </div>
+        <div class="flex-1 p-4 space-y-2">
+            <div class="nav-item active" onclick="setActive(this)">
+                <span>✍️</span> Tạo Hóa Lô
+            </div>
+            <div class="nav-item" onclick="setActive(this)">
+                <span>📚</span> Tàng Kinh Các
+            </div>
+            <div class="nav-item" onclick="setActive(this)">
+                <span>🗂️</span> Hỗn Độn Chung
+            </div>
+        </div>
+        <div class="p-4 border-t border-slate-800">
+            <button class="w-full bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded text-sm font-semibold transition flex items-center gap-2 justify-center">
+                <span>⚙️</span> Cài Đặt
+            </button>
+        </div>
+    </nav>
+
+    <!-- Nội dung chính -->
+    <main class="flex-1 flex flex-col">
+        <!-- Header -->
+        <header class="h-14 border-b border-slate-800 flex items-center px-8 justify-between bg-slate-900/50">
+            <div class="text-sm text-slate-400">
+                Chương <span id="chapter-num" class="text-cyan-400 font-bold">101</span>: 
+                <span class="text-slate-100" id="chapter-title">Bí Cảnh Mở Ra</span>
+            </div>
+            <button class="bg-cyan-600 hover:bg-cyan-500 px-4 py-1.5 rounded text-sm font-bold transition">
+                Nhập Khố
+            </button>
+        </header>
+
+        <!-- Editor -->
+        <div class="flex-1 p-12 overflow-y-auto editor-container">
+            <textarea 
+                id="editor" 
+                class="w-full h-full bg-transparent border-none focus:outline-none text-xl leading-relaxed resize-none font-mono" 
+                placeholder="Bắt đầu chương mới...">Chương 101: Bí Cảnh Mở Ra
+
+Hàn Lập đứng trên đỉnh Hư Thiên Điện, ánh mắt sáng rỡ như ánh sao. Lệnh bài Hư Thiên Điện trong tay toát ra ánh sáng xanh lục, rung động không gian xung quanh.
+
+"Cuối cùng rồi..." Hàn Lập thầm nói, giọng nói vang vọng trong gió.
+
+Ma Tu đã bị tiêu diệt, lệnh bài cũng đã lấy được. Bước tiếp theo là phải đi tìm...
+            </textarea>
+        </div>
+    </main>
+
+    <!-- Sidebar phải -->
+    <aside class="w-80 bg-slate-900 border-l border-slate-800 p-6 flex flex-col overflow-y-auto">
+        <h2 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Trợ lý Ngữ cảnh</h2>
+        
+        <!-- Context Box -->
+        <div class="bg-slate-800/50 border border-slate-700 p-4 rounded-xl mb-6 space-y-4">
+            <div>
+                <h3 class="text-cyan-400 text-xs font-bold mb-2">Ký ức Chương 100</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Hàn Lập tiêu diệt Ma Tu, lấy được lệnh bài Hư Thiên Điện.</p>
+            </div>
+            <div class="border-t border-slate-700 pt-4">
+                <h3 class="text-cyan-400 text-xs font-bold mb-2">Nhân Vật Chính</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Hàn Lập - Thiên Tài Trọng Sinh, sở hữu lực lượng siêu phàm.</p>
+            </div>
+            <div class="border-t border-slate-700 pt-4">
+                <h3 class="text-cyan-400 text-xs font-bold mb-2">Địa Điểm</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Hư Thiên Điện - Một trong những thánh địa của thế giới tu hành.</p>
+            </div>
+        </div>
+
+        <!-- AI Query Box -->
+        <div class="mt-auto">
+            <label class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 block">Hỏi AI</label>
+            <input 
+                type="text" 
+                class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 outline-none transition" 
+                placeholder="Hỏi AI về logic, nhân vật, cốt truyện..."
+                onkeypress="handleAIQuery(event)">
+            <div id="ai-response" class="mt-3 text-xs text-slate-400 hidden"></div>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
